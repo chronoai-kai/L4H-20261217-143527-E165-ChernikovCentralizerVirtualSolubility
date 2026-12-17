@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-143527-E165-ChernikovCentralizerVirtualSolubility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "6c4bc0af12daa0a013289b0e9b13f291e5d58a0467bcad3f204f0462b100f0d6",
+      "source": {
+        "revision": "c611234a27e088f3cbb92b5c2ffc2eb5a8d293e1",
+        "path": "README.md",
+        "sha256": "716426264825caa3288495ba797730e40ab2bc16351684187ec0e9186daa54ae",
+        "authors": [
+          "B. Hartley"
+        ],
+        "locator": "ConjectureBench, kourovka-main-13-006, statement.text, lines 1 and 2 before the signature",
+        "prior_credit": "Problem 13.6 of the Kourovka Notebook credits B. Hartley. V. V. Belyaev signed the entry. Bespoke Labs provides the catalog record. Shumyatsky obtained a positive answer for elements of prime order or order four. Khukhro, Makarenko and Shumyatsky treated a further case of 2-power order."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a locally finite group. If some element $x$ of $G$ has a Chernikov centralizer $C_G(x)$, must $G$ have a soluble subgroup of finite index?",
+          "title": "A Chernikov centralizer and virtual solubility in a locally finite group",
+          "value": "Do the elements commuting with one element force a uniform bound on the derived length of the finitely generated subgroups inside some subgroup of finite index?"
+        },
+        "zh": {
+          "statement": "设 $G$ 是局部有限群。若存在元素 $x$，使中心化子 $C_G(x)$ 为 Chernikov 群，则 $G$ 是否有可解的有限指数子群？",
+          "title": "局部有限群中的 Chernikov 中心化子与有限指数可解子群",
+          "value": "仅凭与一个元素交换的所有元素的结构，能否在某个有限指数子群内给所有有限生成子群的导出长度找到统一上界？"
+        }
+      }
+    }
+  }
 }
