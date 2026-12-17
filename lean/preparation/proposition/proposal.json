@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "locally finite group",
+      "id": "local",
+      "lean_fragment": "∀ S : Set G, S.Finite → Finite (Subgroup.closure S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "an element",
+      "id": "element",
+      "lean_fragment": "∃ x : G, chernikovGroup (Subgroup.centralizer ({x} : Set G))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Chernikov",
+      "id": "extension",
+      "lean_fragment": "∃ D : Subgroup C, D.Normal ∧ D.FiniteIndex",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Chernikov",
+      "id": "product",
+      "lean_fragment": "Nonempty (D ≃* ((i : Fin n) → P i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Chernikov",
+      "id": "quasicyclic",
+      "lean_fragment": "(∀ i, quasicyclicAt (p i) (P i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "almost soluble",
+      "id": "soluble",
+      "lean_fragment": "∃ H : Subgroup G, H.FiniteIndex ∧ Group.IsSolvable H",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c611234a27e088f3cbb92b5c2ffc2eb5a8d293e1",
+  "reading": {
+    "en": {
+      "contribution": "Do the elements commuting with one element force a uniform bound on the derived length of the finitely generated subgroups inside some subgroup of finite index?",
+      "credit": "Problem 13.6 of the Kourovka Notebook credits B. Hartley. V. V. Belyaev signed the entry. Bespoke Labs provides the catalog record. Shumyatsky obtained a positive answer for elements of prime order or order four. Khukhro, Makarenko and Shumyatsky treated a further case of 2-power order.",
+      "motivation": "Can a condition on one centralizer control solubility throughout a subgroup of finite index?",
+      "statement": "Let $G$ be a locally finite group. If some element $x$ of $G$ has a Chernikov centralizer $C_G(x)$, must $G$ have a soluble subgroup of finite index?",
+      "title": "A Chernikov centralizer and virtual solubility in a locally finite group"
+    },
+    "zh": {
+      "contribution": "仅凭与一个元素交换的所有元素的结构，能否在某个有限指数子群内给所有有限生成子群的导出长度找到统一上界？",
+      "credit": "《考罗夫卡笔记》第 13.6 题注明问题出自 B. Hartley，题末署名 V. V. Belyaev。单题目录由 Bespoke Labs 提供。当所取元素的阶为素数或四时，Shumyatsky 给出了肯定答案。Khukhro、Makarenko 和 Shumyatsky 还处理了带附加条件的二幂阶情形。",
+      "motivation": "一个中心化子的条件能否决定某个有限指数子群的可解性？",
+      "statement": "设 $G$ 是局部有限群。若存在元素 $x$，使中心化子 $C_G(x)$ 为 Chernikov 群，则 $G$ 是否有可解的有限指数子群？",
+      "title": "局部有限群中的 Chernikov 中心化子与有限指数可解子群"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-143527-E165-ChernikovCentralizerVirtualSolubility",
+  "review_scope": {
+    "boundary_cases": "The given element may be the identity. The list of factors can be empty and primes can repeat. No bound on the index or derived length is prescribed.",
+    "correspondence": {
+      "conclusion": "Some soluble subgroup has finite index.",
+      "correspondence": "The centralizer of the singleton is taken in the whole group. D is normal of finite index in that centralizer and is isomorphic to the specified product. The last line expresses almost soluble by a soluble subgroup of finite index in the ambient group.",
+      "definitions": "Compatible generators of orders p, p squared and so on give an ascending chain of cyclic groups. Every element is a power of a generator at some stage. This describes a quasicyclic group. For a finite product, each abstract factor can be realized as a subgroup of D using its coordinate inclusion and the product isomorphism.",
+      "hypotheses": "Each finite subset of $G$ generates a finite subgroup. The centralizer consists of the elements commuting with $x$. A Chernikov group has a normal subgroup of finite index isomorphic to a finite direct product of quasicyclic groups, possibly the empty product. A quasicyclic group for a prime $p$ is the increasing union of cyclic groups of orders $p,p^2,\\ldots$ with compatible generators. The primes may vary between factors. A soluble group has derived series reaching the trivial subgroup after finitely many steps.",
+      "reviewer": "site-review-0DBabZ6Yf3qj9-iE23VFOKYqtLsgE7ogzDivudmt6UM",
+      "scope": "The element has no specified order. The conclusion concerns a soluble subgroup, without a requirement of normality.",
+      "source_statement": "(B. Hartley). Is it true that a locally finite group containing an element with\nChernikov centralizer is almost soluble?"
+    },
+    "dependencies": "Mathlib Subgroup.closure, Subgroup.centralizer, Subgroup.FiniteIndex, orderOf, Nat.Prime, MulEquiv and Group.IsSolvable.",
+    "domains": "Abstract locally finite groups of arbitrary cardinality, with no bound on element orders.",
+    "nonvacuity": "In any finite group a centralizer is finite, so the trivial normal subgroup and the empty product work. In a quasicyclic group each element has the whole infinite group as its centralizer.",
+    "preparer": "site-publication-c611234a27e088f3cbb92b5c2ffc2eb5a8d293e1",
+    "reviewer": "site-review-0DBabZ6Yf3qj9-iE23VFOKYqtLsgE7ogzDivudmt6UM",
+    "source_sha256": "716426264825caa3288495ba797730e40ab2bc16351684187ec0e9186daa54ae",
+    "target_digest": "6c4bc0af12daa0a013289b0e9b13f291e5d58a0467bcad3f204f0462b100f0d6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "B. Hartley"
+    ],
+    "locator": "ConjectureBench, kourovka-main-13-006, statement.text, lines 1 and 2 before the signature",
+    "path": "README.md",
+    "prior_credit": "Problem 13.6 of the Kourovka Notebook credits B. Hartley. V. V. Belyaev signed the entry. Bespoke Labs provides the catalog record. Shumyatsky obtained a positive answer for elements of prime order or order four. Khukhro, Makarenko and Shumyatsky treated a further case of 2-power order.",
+    "revision": "c611234a27e088f3cbb92b5c2ffc2eb5a8d293e1",
+    "sha256": "716426264825caa3288495ba797730e40ab2bc16351684187ec0e9186daa54ae"
+  },
+  "source_digest": "716426264825caa3288495ba797730e40ab2bc16351684187ec0e9186daa54ae",
+  "sources": {
+    "README.md": {
+      "sha256": "716426264825caa3288495ba797730e40ab2bc16351684187ec0e9186daa54ae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.GroupTheory.Index\nimport Mathlib.GroupTheory.OrderOfElement\nimport Mathlib.GroupTheory.Solvable\nimport Mathlib.GroupTheory.Subgroup.Centralizer\n\ndef quasicyclicAt (p : ℕ) (A : Type*) [Group A] : Prop :=\n  p.Prime ∧ ∃ a : ℕ → A,\n    (∀ i, orderOf (a i) = p ^ (i + 1)) ∧\n    (∀ i, a (i + 1) ^ p = a i) ∧\n    ∀ x : A, ∃ i k : ℕ, x = a i ^ k\n\ndef chernikovGroup (C : Type*) [Group C] : Prop :=\n  ∃ D : Subgroup C, D.Normal ∧ D.FiniteIndex ∧\n    ∃ (n : ℕ) (P : Fin n → Subgroup D) (p : Fin n → ℕ),\n      (∀ i, quasicyclicAt (p i) (P i)) ∧\n      Nonempty (D ≃* ((i : Fin n) → P i))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type*) [Group G],\n    (∀ S : Set G, S.Finite → Finite (Subgroup.closure S)) →\n    (∃ x : G, chernikovGroup (Subgroup.centralizer ({x} : Set G))) →\n    ∃ H : Subgroup G, H.FiniteIndex ∧ Group.IsSolvable H",
+    "state": "preparing",
+    "target_digest": "6c4bc0af12daa0a013289b0e9b13f291e5d58a0467bcad3f204f0462b100f0d6"
+  },
+  "target_id": "proposition"
+}
