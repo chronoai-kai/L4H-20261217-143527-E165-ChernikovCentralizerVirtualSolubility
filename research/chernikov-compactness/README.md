@@ -43,3 +43,37 @@ This formalization and finite replay were developed in Codex using
 GPT-6 and are shared under CC BY 4.0.
 
 [Khukhro, Corollary 1.3 and its inverse-limit argument](https://arxiv.org/pdf/2505.20999v2) · [Kourovka 13.6](https://arxiv.org/html/1401.0300v52#p532.1) · [Prior reductions](https://github.com/lean4human/L4H-20261217-143527-E165-ChernikovCentralizerVirtualSolubility/issues/2)
+
+## Countable reduction
+
+Any counterexample contains a countable locally finite subgroup that
+contains the marked element and its full centralizer and still fails to
+be virtually soluble.
+
+For each pair of proposed bounds on index and derived length, the
+compactness theorem gives a finite subgroup containing the marked element
+where those bounds fail. Adjoin one such finite subgroup for each pair to
+the full centralizer. The centralizer is countable, since each quasicyclic
+factor is countable and the product has finite index. The resulting
+generating set is countable, and its closure is a countable union of finite
+subgroup closures. Any finite-index soluble subgroup of the resulting
+group would restrict to a subgroup with the same bounds on the finite
+subgroup chosen to violate them.
+
+Lean verifies the resulting equivalence between the frozen target and
+its restriction to countable groups. The virtual-solubility question
+within countable groups remains open here. To replay the reduction, use
+Lean 4.35.0 and Mathlib revision
+`56a005855ea17e0b0958f73ec801ae140b0a1679`. Put the frozen
+`Target.lean` at baseline `73bfb961bf9185e3dfb6cca9c2114bf9418d81cb` and
+both research modules in a working directory on `LEAN_PATH`.
+
+~~~sh
+lean --trust=0 -DwarningAsError=true -o Target.olean Target.lean
+lean --trust=0 -DwarningAsError=true -o Compactness.olean Compactness.lean
+lean --trust=0 -DwarningAsError=true CountableReduction.lean
+~~~
+
+The new declarations depend on `propext`, `Classical.choice` and
+`Quot.sound`. The original Lean additions and explanation are available
+under CC BY 4.0. [Frozen target](https://github.com/lean4human/L4H-20261217-143527-E165-ChernikovCentralizerVirtualSolubility/blob/73bfb961bf9185e3dfb6cca9c2114bf9418d81cb/lean/targets/proposition/Target.lean)
